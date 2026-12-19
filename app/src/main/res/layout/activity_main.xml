@@ -1,115 +1,183 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground" tools:context=".MainActivity"> <View
-    android:layout_width="150dp"
-    android:layout_height="150dp"
-    android:background="@drawable/shape_circle_purple"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    android:layout_marginTop="-50dp"
-    android:layout_marginStart="-50dp"/>
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
 
-    <View
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:background="@drawable/shape_circle_green"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="-30dp"
-        android:layout_marginEnd="-30dp"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/tv_welcome_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="80dp"
-        android:text="@string/welcome_title"
-        android:textSize="@dimen/text_headline"
-        android:textColor="?attr/colorOnBackground" android:fontFamily="sans-serif-medium"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <View
+            android:layout_width="@dimen/decor_circle_medium"
+            android:layout_height="@dimen/decor_circle_medium"
+            android:layout_marginStart="-50dp"
+            android:layout_marginTop="-50dp"
+            android:background="@drawable/shape_circle_purple"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_app_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_name_main_screen"
-        android:textSize="@dimen/text_display"
-        android:textColor="?attr/colorPrimary" android:fontFamily="sans-serif-black"
-        android:textStyle="bold"
-        android:layout_marginTop="@dimen/spacing_s"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_welcome_title" />
+        <View
+            android:layout_width="@dimen/decor_circle_small"
+            android:layout_height="@dimen/decor_circle_small"
+            android:layout_marginEnd="-30dp"
+            android:layout_marginBottom="-30dp"
+            android:background="@drawable/shape_circle_green"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <ImageView
-        android:id="@+id/iv_calendar_icon"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="@dimen/spacing_xl"
-        android:src="@drawable/calendar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_app_name"
-        android:contentDescription="@string/calendar_icon_description" />
+        <TextView
+            android:id="@+id/tv_welcome_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxl"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/welcome_title"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="@dimen/text_headline"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_lets_start"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_xl"
-        android:text="@string/lets_start"
-        android:textSize="@dimen/text_title"
-        android:textColor="?attr/colorOnBackground" android:fontFamily="sans-serif-light"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/iv_calendar_icon" />
+        <TextView
+            android:id="@+id/tv_app_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/app_name_main_screen"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_display"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_welcome_title" />
 
-    <EditText
-        android:id="@+id/editTextName"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginStart="@dimen/spacing_xl"
-        android:layout_marginTop="@dimen/spacing_l"
-        android:layout_marginEnd="@dimen/spacing_xl"
-        android:background="@drawable/bg_rounded_edittext"
-        android:hint="@string/hint_name"
-        android:paddingStart="@dimen/spacing_ml"
-        android:paddingEnd="@dimen/spacing_ml"
-        android:textColor="?attr/colorOnSurface" android:textColorHint="?attr/colorOnSurfaceVariant" android:textSize="@dimen/text_subtitle"
-        android:singleLine="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_lets_start" />
+        <ImageView
+            android:id="@+id/iv_calendar_icon"
+            android:layout_width="@dimen/hero_icon_size"
+            android:layout_height="@dimen/hero_icon_size"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:contentDescription="@string/calendar_icon_description"
+            android:src="@drawable/calendar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_app_name" />
 
-    <Button
-        android:id="@+id/btn_ir_agenda"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:layout_marginStart="@dimen/spacing_xl"
-        android:layout_marginTop="@dimen/spacing_l"
-        android:layout_marginEnd="@dimen/spacing_xl"
-        android:background="@drawable/bg_gradient_button"
-        android:text="@string/ir_a_agenda"
-        android:textColor="?attr/colorOnPrimary" android:textSize="@dimen/text_subtitle"
-        android:textAllCaps="false"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextName" />
+        <TextView
+            android:id="@+id/tv_lets_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:fontFamily="sans-serif-light"
+            android:text="@string/lets_start"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="@dimen/text_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/iv_calendar_icon" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_footer_text" android:textColor="?attr/colorOnBackground" android:textSize="@dimen/text_caption"
-        android:layout_marginBottom="@dimen/spacing_l"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        <LinearLayout
+            android:id="@+id/form_login"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_xl"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:layout_marginEnd="@dimen/spacing_xl"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_lets_start">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <EditText
+                android:id="@+id/editTextEmail"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <EditText
+                android:id="@+id/editTextPassword"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:autofillHints="password"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_password"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <TextView
+                android:id="@+id/tv_forgot_password"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:padding="@dimen/spacing_s"
+                android:text="@string/btn_forgot_password"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_body" />
+
+            <Button
+                android:id="@+id/btn_login"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:background="@drawable/bg_gradient_button"
+                android:text="@string/btn_login"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="@dimen/text_subtitle"
+                app:backgroundTint="@null" />
+
+            <ProgressBar
+                android:id="@+id/progress_login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_go_register"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:padding="@dimen/spacing_s"
+                android:text="@string/login_no_account"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:layout_marginBottom="@dimen/spacing_l"
+            android:text="@string/app_footer_text"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="@dimen/text_caption"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/form_login"
+            app:layout_constraintVertical_bias="1.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

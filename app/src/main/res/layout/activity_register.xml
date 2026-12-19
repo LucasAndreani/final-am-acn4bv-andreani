@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true"
+    tools:context=".RegisterActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:layout_width="@dimen/decor_circle_medium"
+            android:layout_height="@dimen/decor_circle_medium"
+            android:layout_marginTop="-50dp"
+            android:layout_marginEnd="-50dp"
+            android:background="@drawable/shape_circle_green"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_register_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_xl"
+            android:layout_marginTop="@dimen/spacing_xxl"
+            android:layout_marginEnd="@dimen/spacing_xl"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/register_title"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_display_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_register_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:text="@string/register_subtitle"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_body_large"
+            app:layout_constraintEnd_toEndOf="@+id/tv_register_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_register_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_register_title" />
+
+        <LinearLayout
+            android:id="@+id/form_register"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/tv_register_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_register_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_register_subtitle">
+
+            <EditText
+                android:id="@+id/editTextRegisterName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:autofillHints="name"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_full_name"
+                android:inputType="textPersonName|textCapWords"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <EditText
+                android:id="@+id/editTextRegisterEmail"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <EditText
+                android:id="@+id/editTextRegisterPassword"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:autofillHints="newPassword"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_password"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <EditText
+                android:id="@+id/editTextRegisterPasswordConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:autofillHints="newPassword"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="@string/hint_password_confirm"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/spacing_ml"
+                android:paddingEnd="@dimen/spacing_ml"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_subtitle" />
+
+            <Button
+                android:id="@+id/btn_register"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_l"
+                android:background="@drawable/bg_gradient_button"
+                android:text="@string/btn_register"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="@dimen/text_subtitle"
+                app:backgroundTint="@null" />
+
+            <ProgressBar
+                android:id="@+id/progress_register"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_go_login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:layout_marginBottom="@dimen/spacing_l"
+                android:padding="@dimen/spacing_s"
+                android:text="@string/register_have_account"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
