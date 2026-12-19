@@ -1,4 +1,6 @@
-package com.example.acn4bv_andreani_parcial_2;
+package com.example.acn4bv_andreani_parcial_2.data;
+
+import com.example.acn4bv_andreani_parcial_2.model.Task;
 
 import android.content.ContentValues;
 import android.content.Context;

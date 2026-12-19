@@ -1,6 +1,8 @@
 package com.example.acn4bv_andreani_parcial_2;
 
 import android.os.Bundle;
+import com.example.acn4bv_andreani_parcial_2.data.DatabaseHelper;
+import com.example.acn4bv_andreani_parcial_2.model.Task;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;

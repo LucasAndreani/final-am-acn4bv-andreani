@@ -1,6 +1,7 @@
 package com.example.acn4bv_andreani_parcial_2;
 
 import android.content.Context;
+import com.example.acn4bv_andreani_parcial_2.model.Task;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;

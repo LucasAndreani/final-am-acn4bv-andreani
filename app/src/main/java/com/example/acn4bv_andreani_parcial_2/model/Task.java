@@ -1,4 +1,4 @@
-package com.example.acn4bv_andreani_parcial_2;
+package com.example.acn4bv_andreani_parcial_2.model;
 
 public class Task {
     private int id;
