@@ -55,6 +55,15 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/next_day_description"
         app:tint="?attr/colorOnSurfaceVariant" /> </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_tasks_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold" />
 </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -62,6 +71,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:paddingTop="@dimen/spacing_s"
+        android:paddingBottom="@dimen/list_bottom_padding"
+        android:clipToPadding="false"
         android:paddingStart="@dimen/spacing_m"
         android:paddingEnd="@dimen/spacing_m"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -70,6 +81,22 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_task" />
+
+    <TextView
+        android:id="@+id/tv_empty_state"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_xl"
+        android:layout_marginEnd="@dimen/spacing_xl"
+        android:gravity="center"
+        android:text="@string/tasks_empty_state"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="@dimen/text_body_large"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/date_header_layout" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_task"

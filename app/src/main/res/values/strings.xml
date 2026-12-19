@@ -11,7 +11,6 @@
     <string name="calendar_icon_description">Icono de Calendario</string>
     <string name="lets_start">Conectamos hábitos y objetivos</string>
     <string name="app_footer_text">Edición verano 2025</string>
-    <string name="no_tasks_for_today">No planificaste nada para hoy.</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Contraseña</string>
     <string name="btn_login">Ingresar</string>

@@ -3,23 +3,23 @@ package com.example.acn4bv_andreani_parcial_2;
 import android.os.Bundle;
 import com.example.acn4bv_andreani_parcial_2.data.DatabaseHelper;
 import com.example.acn4bv_andreani_parcial_2.model.Task;
-import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -30,12 +30,12 @@ import java.util.regex.Pattern;
 
 public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskActionListener {
 
+    private static final Pattern TIME_PATTERN = Pattern.compile("^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$");
+
     private TextView tvMonthYear;
     private TextView tvDayOfWeekDate;
-    private RecyclerView rvTasks;
-    private FloatingActionButton fabAddTask;
-    private ImageView btnPreviousDay;
-    private ImageView btnNextDay;
+    private TextView tvTasksCount;
+    private TextView tvEmptyState;
 
     private String currentSearchQuery = "";
 
@@ -65,10 +65,12 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
 
         tvMonthYear = v.findViewById(R.id.tv_month_year);
         tvDayOfWeekDate = v.findViewById(R.id.tv_day_of_week_date);
-        rvTasks = v.findViewById(R.id.rv_tasks);
-        fabAddTask = v.findViewById(R.id.fab_add_task);
-        btnPreviousDay = v.findViewById(R.id.btn_prev_day);
-        btnNextDay = v.findViewById(R.id.btn_next_day);
+        tvTasksCount = v.findViewById(R.id.tv_tasks_count);
+        tvEmptyState = v.findViewById(R.id.tv_empty_state);
+        RecyclerView rvTasks = v.findViewById(R.id.rv_tasks);
+        FloatingActionButton fabAddTask = v.findViewById(R.id.fab_add_task);
+        ImageView btnPreviousDay = v.findViewById(R.id.btn_prev_day);
+        ImageView btnNextDay = v.findViewById(R.id.btn_next_day);
 
         rvTasks.setLayoutManager(new LinearLayoutManager(requireContext()));
         tasksAdapter = new TasksAdapter(requireContext(), tasksList, this);
@@ -84,25 +86,34 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
         return v;
     }
 
-    private void updateDateDisplay() {
-        SimpleDateFormat monthYearFormat = new SimpleDateFormat("MMMM yyyy", new Locale("es", "ES"));
-        tvMonthYear.setText(monthYearFormat.format(currentCalendar.getTime()));
+    /** Fecha del día que se está viendo, en el formato de la base local. */
+    public String getSelectedDate() {
+        return new SimpleDateFormat(IntentKeys.DB_DATE_PATTERN, Locale.getDefault())
+                .format(currentCalendar.getTime());
+    }
 
-        SimpleDateFormat dayOfWeekDateFormat = new SimpleDateFormat("EEEE, d", new Locale("es", "ES"));
-        tvDayOfWeekDate.setText(dayOfWeekDateFormat.format(currentCalendar.getTime()));
+    public void reloadTasks() {
+        if (tasksAdapter != null) {
+            loadTasks();
+        }
+    }
+
+    private void updateDateDisplay() {
+        Locale spanish = new Locale("es", "ES");
+        tvMonthYear.setText(new SimpleDateFormat("MMMM yyyy", spanish).format(currentCalendar.getTime()));
+        tvDayOfWeekDate.setText(new SimpleDateFormat("EEEE, d", spanish).format(currentCalendar.getTime()));
     }
 
     private void loadTasks() {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        String currentDateString = dateFormat.format(currentCalendar.getTime());
-
-        List<Task> allTasksForDate = db.getTasksForDate(currentDateString);
+        List<Task> allTasksForDate = db.getTasksForDate(getSelectedDate());
         List<Task> filteredTasks = new ArrayList<>();
 
         if (!currentSearchQuery.isEmpty()) {
+            String query = currentSearchQuery.toLowerCase();
             for (Task task : allTasksForDate) {
-                if (task.getTitle().toLowerCase().contains(currentSearchQuery.toLowerCase()) ||
-                        task.getDescription().toLowerCase().contains(currentSearchQuery.toLowerCase())) {
+                String description = task.getDescription() != null ? task.getDescription() : "";
+                if (task.getTitle().toLowerCase().contains(query)
+                        || description.toLowerCase().contains(query)) {
                     filteredTasks.add(task);
                 }
             }
@@ -110,17 +121,21 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
             filteredTasks.addAll(allTasksForDate);
         }
 
-        tasksAdapter.setTasks(filteredTasks);
+        // Ordenamos los bloques por horario para que el día se lea de arriba hacia abajo
+        filteredTasks.sort((a, b) -> a.getTime().compareTo(b.getTime()));
 
-        if (filteredTasks.isEmpty() && getView() != null) {
-            if (!currentSearchQuery.isEmpty()) {
-                Snackbar.make(getView(), getString(R.string.no_tasks_found_for_search) + " '" + currentSearchQuery + "'", Snackbar.LENGTH_LONG).show();
-            } else {
-                Snackbar.make(getView(), R.string.no_tasks_for_today, Snackbar.LENGTH_LONG).show();
-            }
+        tasksList = filteredTasks;
+        tasksAdapter.setTasks(tasksList);
+
+        tvTasksCount.setText(getString(R.string.tasks_count_template, tasksList.size()));
+        tvEmptyState.setVisibility(tasksList.isEmpty() ? View.VISIBLE : View.GONE);
+
+        if (tasksList.isEmpty() && !currentSearchQuery.isEmpty()) {
+            Toast.makeText(requireContext(),
+                    getString(R.string.no_tasks_found_for_search, currentSearchQuery),
+                    Toast.LENGTH_LONG).show();
         }
     }
-
 
     private void changeDay(int daysToAdd) {
         currentCalendar.add(Calendar.DAY_OF_YEAR, daysToAdd);
@@ -130,80 +145,66 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
     }
 
     private void showAddTaskDialog(@Nullable Task taskToEdit) {
-
         View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_add_task, null);
 
         final EditText inputTitle = dialogView.findViewById(R.id.editTextTaskTitle);
         final EditText inputDescription = dialogView.findViewById(R.id.editTextTaskDescription);
         final EditText inputTime = dialogView.findViewById(R.id.editTextTaskTime);
 
-        inputTime.setHint("HH:MM (ej. 09:30)");
-        inputTime.setInputType(InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_TIME);
-
-        String dialogTitle = "Nueva tarea";
+        int dialogTitle = R.string.add_task_dialog_title;
+        int positiveText = R.string.save_button_text;
         if (taskToEdit != null) {
-            dialogTitle = "Editar tarea";
+            dialogTitle = R.string.edit_task_dialog_title;
+            positiveText = R.string.update_button_text;
             inputTitle.setText(taskToEdit.getTitle());
             inputDescription.setText(taskToEdit.getDescription());
             inputTime.setText(taskToEdit.getTime());
         }
 
-        new AlertDialog.Builder(requireContext())
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
                 .setTitle(dialogTitle)
                 .setView(dialogView)
-                .setPositiveButton("Guardar", (dialog, which) -> {
-                    String title = inputTitle.getText().toString().trim();
-                    String description = inputDescription.getText().toString().trim();
-                    String time = inputTime.getText().toString().trim();
+                .setPositiveButton(positiveText, null)
+                .setNegativeButton(R.string.cancel_button_text, null)
+                .create();
 
-                    if (title.isEmpty()) {
-                        inputTitle.setError("El título no puede estar vacío");
-                        Snackbar.make(fabAddTask, R.string.task_title_cannot_be_empty, Snackbar.LENGTH_SHORT).show();
-                        return;
-                    } else {
-                        inputTitle.setError(null);
-                    }
+        // Sobrescribimos el click para que el diálogo no se cierre si hay errores de validación
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            String title = inputTitle.getText().toString().trim();
+            String description = inputDescription.getText().toString().trim();
+            String time = inputTime.getText().toString().trim();
 
-                    Pattern timePattern = Pattern.compile("^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$");
-                    if (time.isEmpty()) {
-                        inputTime.setError("La hora no puede estar vacía");
-                        Snackbar.make(fabAddTask, R.string.task_time_cannot_be_empty, Snackbar.LENGTH_SHORT).show();
-                        return;
-                    } else if (!timePattern.matcher(time).matches()) {
-                        inputTime.setError("Formato de hora inválido. Usa HH:MM (ej. 09:30)");
-                        Snackbar.make(fabAddTask, R.string.task_time_invalid_format, Snackbar.LENGTH_SHORT).show();
-                        return;
-                    } else {
-                        inputTime.setError(null);
-                    }
+            if (title.isEmpty()) {
+                inputTitle.setError(getString(R.string.task_title_cannot_be_empty));
+                showToast(R.string.task_title_cannot_be_empty);
+                return;
+            }
+            if (time.isEmpty()) {
+                inputTime.setError(getString(R.string.task_time_cannot_be_empty));
+                showToast(R.string.task_time_cannot_be_empty);
+                return;
+            }
+            if (!TIME_PATTERN.matcher(time).matches()) {
+                inputTime.setError(getString(R.string.task_time_invalid_format));
+                showToast(R.string.task_time_invalid_format);
+                return;
+            }
 
-                    boolean ok;
-                    if (taskToEdit == null) {
-                        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-                        String taskDateString = dateFormat.format(currentCalendar.getTime());
+            if (taskToEdit == null) {
+                boolean ok = db.insertTask(new Task(title, description, time, getSelectedDate()));
+                showToast(ok ? R.string.task_added_successfully : R.string.error_adding_task);
+            } else {
+                taskToEdit.setTitle(title);
+                taskToEdit.setDescription(description);
+                taskToEdit.setTime(time);
+                boolean ok = db.updateTask(taskToEdit);
+                showToast(ok ? R.string.task_updated_successfully : R.string.error_updating_task);
+            }
+            loadTasks();
+            dialog.dismiss();
+        }));
 
-                        Task newTask = new Task(title, description, time, taskDateString);
-                        ok = db.insertTask(newTask);
-                        if (ok) {
-                            Snackbar.make(fabAddTask, R.string.task_added_successfully, Snackbar.LENGTH_SHORT).show();
-                        } else {
-                            Snackbar.make(fabAddTask, R.string.error_adding_task, Snackbar.LENGTH_SHORT).show();
-                        }
-                    } else {
-                        taskToEdit.setTitle(title);
-                        taskToEdit.setDescription(description);
-                        taskToEdit.setTime(time);
-                        ok = db.updateTask(taskToEdit);
-                        if (ok) {
-                            Snackbar.make(fabAddTask, R.string.task_updated_successfully, Snackbar.LENGTH_SHORT).show();
-                        } else {
-                            Snackbar.make(fabAddTask, R.string.error_updating_task, Snackbar.LENGTH_SHORT).show();
-                        }
-                    }
-                    loadTasks();
-                })
-                .setNegativeButton("Cancelar", null)
-                .show();
+        dialog.show();
     }
 
     @Override
@@ -214,20 +215,19 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
     @Override
     public void onDeleteClick(Task task) {
         new AlertDialog.Builder(requireContext())
-                .setTitle("Eliminar tarea")
-                .setMessage("¿Estás seguro de que quieres eliminar la tarea '" + task.getTitle() + "'?")
-                .setPositiveButton("Sí", (dialog, which) -> {
+                .setTitle(R.string.delete_task_confirm_title)
+                .setMessage(getString(R.string.delete_task_confirm_message, task.getTitle()))
+                .setPositiveButton(R.string.delete_button_text, (dialog, which) -> {
                     boolean ok = db.deleteTask(task.getId());
+                    showToast(ok ? R.string.task_deleted_successfully : R.string.error_deleting_task);
                     if (ok) {
-                        Snackbar.make(fabAddTask, R.string.task_deleted_successfully, Snackbar.LENGTH_SHORT).show();
                         loadTasks();
-                    } else {
-                        Snackbar.make(fabAddTask, R.string.error_deleting_task, Snackbar.LENGTH_SHORT).show();
                     }
                 })
-                .setNegativeButton("No", null)
+                .setNegativeButton(R.string.cancel_button_text, null)
                 .show();
     }
+
     public void filterTasksByText(String query) {
         this.currentSearchQuery = query;
         loadTasks();
@@ -236,5 +236,9 @@ public class TasksListFragment extends Fragment implements TasksAdapter.OnTaskAc
     public void clearSearchFilter() {
         this.currentSearchQuery = "";
         loadTasks();
+    }
+
+    private void showToast(@StringRes int messageRes) {
+        Toast.makeText(requireContext(), messageRes, Toast.LENGTH_SHORT).show();
     }
 }

@@ -35,6 +35,7 @@
     <dimen name="habit_card_image_height">160dp</dimen>
     <dimen name="habit_detail_image_height">280dp</dimen>
     <dimen name="divider_height">1dp</dimen>
+    <dimen name="list_bottom_padding">96dp</dimen>
 
     <!-- Tarjetas -->
     <dimen name="card_corner_radius">16dp</dimen>
