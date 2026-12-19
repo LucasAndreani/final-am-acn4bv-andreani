@@ -18,4 +18,19 @@
     <color name="task_time_color">#0C4A6E</color>
     <color name="task_edit_color">#38BDF8</color>
     <color name="task_delete_color">@color/md_error_color</color>
+
+    <!-- Degradé del botón principal -->
+    <color name="gradient_start">#0F9D58</color>
+    <color name="gradient_end">#2DD4BF</color>
+
+    <!-- Círculos decorativos -->
+    <color name="decor_circle_warm">#FFE4CF</color>
+    <color name="decor_circle_mint">#C7F9CC</color>
+
+    <!-- Catálogo de hábitos -->
+    <color name="chip_background">#E6F4EA</color>
+    <color name="chip_text">#0B8043</color>
+    <color name="image_scrim">#99000000</color>
+    <color name="image_placeholder">#E2E8F0</color>
+    <color name="on_image_text">#FFFFFF</color>
 </resources>

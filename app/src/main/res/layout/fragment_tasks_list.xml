@@ -10,7 +10,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="@dimen/spacing_m"
     app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
@@ -18,14 +18,14 @@
     android:id="@+id/tv_month_year"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:text="@string/month_year_placeholder" android:textSize="18sp"
+    android:text="@string/month_year_placeholder" android:textSize="@dimen/text_subtitle"
     android:textColor="?attr/colorOnSurface" android:fontFamily="sans-serif-medium"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/spacing_xs"
         android:gravity="center_vertical">
 
         <TextView
@@ -34,7 +34,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text=""
-            android:textSize="24sp"
+            android:textSize="@dimen/text_headline"
             android:textColor="?attr/colorOnSurface" android:fontFamily="sans-serif-black"
             android:textStyle="bold"/>
 
@@ -42,7 +42,7 @@
             android:id="@+id/btn_prev_day"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
+            android:padding="@dimen/spacing_s"
             android:src="@drawable/ic_chevron_left"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/prev_day_description"
@@ -50,7 +50,7 @@
         android:id="@+id/btn_next_day"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:padding="8dp"
+        android:padding="@dimen/spacing_s"
         android:src="@drawable/ic_chevron_right"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/next_day_description"
@@ -61,9 +61,9 @@
         android:id="@+id/rv_tasks"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingTop="8dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingTop="@dimen/spacing_s"
+        android:paddingStart="@dimen/spacing_m"
+        android:paddingEnd="@dimen/spacing_m"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintTop_toBottomOf="@id/date_header_layout"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -75,7 +75,7 @@
         android:id="@+id/fab_add_task"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="24dp"
+        android:layout_margin="@dimen/spacing_l"
         android:src="@drawable/ic_add_white"
         android:backgroundTint="?attr/colorSecondary" app:tint="?attr/colorOnSecondary" app:fabSize="normal"
         app:layout_constraintEnd_toEndOf="parent"
@@ -85,9 +85,9 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/add_task_label" android:textColor="?attr/colorOnBackground" android:textSize="14sp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="4dp"
+        android:text="@string/add_task_label" android:textColor="?attr/colorOnBackground" android:textSize="@dimen/text_body"
+        android:layout_marginEnd="@dimen/spacing_m"
+        android:layout_marginBottom="@dimen/spacing_xs"
         app:layout_constraintEnd_toStartOf="@+id/fab_add_task"
         app:layout_constraintBottom_toBottomOf="@+id/fab_add_task" />
 

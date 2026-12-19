@@ -3,12 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="@dimen/spacing_s">
 
     <TextView
         android:id="@+id/text_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:text="Contenido de ayuda" android:textSize="16sp"
+        tools:text="Contenido de ayuda" android:textSize="@dimen/text_body_large"
         android:textColor="?attr/colorOnSurface" />
 </LinearLayout>

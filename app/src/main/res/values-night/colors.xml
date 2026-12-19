@@ -27,4 +27,8 @@
     <color name="task_time_color">@color/md_primary_color</color>
     <color name="task_edit_color">@color/md_secondary_color</color>
     <color name="task_delete_color">@color/md_error_color</color>
+
+    <color name="chip_background">#2E2640</color>
+    <color name="chip_text">#BB86FC</color>
+    <color name="image_placeholder">#2A2A2A</color>
 </resources>

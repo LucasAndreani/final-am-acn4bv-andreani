@@ -1,47 +1,135 @@
 <resources>
     <string name="app_name">Ritmo Diario</string>
-    <string name="hint_name">Ingresá tu nombre</string>
     <string name="agenda_title">Ritmo Diario</string>
-    <string name="ir_a_agenda">Entrar a mi tablero</string>
     <string name="btn_add_task">Nuevo bloque</string>
+    <string name="default_user_name">Usuario</string>
+    <string name="generic_error">Ocurrió un error inesperado.</string>
 
+    <!-- Login (MainActivity) -->
     <string name="welcome_title">Organizá tu día con</string>
     <string name="app_name_main_screen">Ritmo Diario</string>
     <string name="calendar_icon_description">Icono de Calendario</string>
     <string name="lets_start">Conectamos hábitos y objetivos</string>
-
     <string name="app_footer_text">Edición verano 2025</string>
+    <string name="hint_name">Ingresá tu nombre</string>
+    <string name="ir_a_agenda">Entrar a mi tablero</string>
+    <string name="no_tasks_for_today">No planificaste nada para hoy.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_login">Ingresar</string>
+    <string name="btn_forgot_password">Olvidé mi contraseña</string>
+    <string name="login_no_account">¿No tenés cuenta? Registrate</string>
+    <string name="login_error_empty_fields">Completá email y contraseña.</string>
+    <string name="login_success">¡Hola de nuevo, %s!</string>
+    <string name="login_error">No pudimos iniciar sesión: %s</string>
+    <string name="password_reset_need_email">Escribí tu email para restablecer la contraseña.</string>
+    <string name="password_reset_sent">Te enviamos un mail para restablecer la contraseña.</string>
 
+    <!-- Registro -->
+    <string name="register_title">Creá tu cuenta</string>
+    <string name="register_subtitle">Guardamos tu perfil en la nube para que lo tengas en cualquier dispositivo.</string>
+    <string name="hint_full_name">Nombre</string>
+    <string name="hint_password_confirm">Repetí la contraseña</string>
+    <string name="btn_register">Crear cuenta</string>
+    <string name="register_have_account">¿Ya tenés cuenta? Iniciá sesión</string>
+    <string name="register_error_name">Ingresá tu nombre.</string>
+    <string name="register_error_email">Ingresá un email válido.</string>
+    <string name="register_error_password_length">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="register_error_password_match">Las contraseñas no coinciden.</string>
+    <string name="register_success">Cuenta creada. Revisá tu mail para verificarla.</string>
+    <string name="register_error">No pudimos crear la cuenta: %s</string>
+
+    <!-- Agenda -->
     <string name="agenda_title_main">Tablero Ritmo</string>
-
+    <string name="agenda_greeting">Hola, %s</string>
     <string name="help_button_description">Ayuda de la aplicación</string>
     <string name="search_button_description">Botón de buscar</string>
+    <string name="explore_button_description">Explorar hábitos</string>
+    <string name="logout_button_description">Cerrar sesión</string>
+    <string name="logout_confirm_title">Cerrar sesión</string>
+    <string name="logout_confirm_message">¿Querés cerrar tu sesión?</string>
+    <string name="logout_success">Sesión cerrada.</string>
     <string name="back_button_description">Botón de retroceso</string>
+    <string name="action_profile">Perfil</string>
+    <string name="btn_explore_habits">Explorar hábitos</string>
 
-    <string name="help_activity_title">Guía de uso</string>
+    <!-- Lista de tareas -->
+    <string name="hint_task_title">Título del bloque</string>
+    <string name="hint_task_description">Detalle (opcional)</string>
+    <string name="hint_task_time">Hora (ej. 08:30)</string>
+    <string name="prev_day_description">Día anterior</string>
+    <string name="next_day_description">Día siguiente</string>
+    <string name="edit_task_description">Editar bloque</string>
+    <string name="delete_task_description">Eliminar bloque</string>
+    <string name="month_year_placeholder">Mes y Año</string>
+    <string name="add_task_label">Nuevo bloque</string>
+    <string name="tasks_empty_state">No hay bloques para este día.\nTocá + o explorá hábitos para sumar uno.</string>
+    <string name="tasks_count_template">%d bloques planificados</string>
 
+    <string name="add_task_dialog_title">Nuevo bloque</string>
+    <string name="edit_task_dialog_title">Editar bloque</string>
+    <string name="save_button_text">Guardar</string>
+    <string name="update_button_text">Actualizar</string>
+    <string name="delete_button_text">Eliminar</string>
+    <string name="yes_button_text">Sí</string>
+    <string name="no_button_text">No</string>
+    <string name="task_added_successfully">Bloque agregado.</string>
+    <string name="error_adding_task">No pudimos guardar el bloque.</string>
+    <string name="task_updated_successfully">Bloque actualizado.</string>
+    <string name="error_updating_task">No pudimos actualizar el bloque.</string>
+    <string name="task_deleted_successfully">Bloque eliminado.</string>
+    <string name="error_deleting_task">No pudimos eliminar el bloque.</string>
+    <string name="task_title_cannot_be_empty">Ingresá un título para el bloque.</string>
+    <string name="task_time_cannot_be_empty">Sumá una hora de referencia.</string>
+    <string name="task_time_invalid_format">Formato de hora no válido. Usá HH:MM (ej. 09:30).</string>
+    <string name="delete_task_confirm_title">Eliminar bloque</string>
+    <string name="delete_task_confirm_message">¿Seguro que querés eliminar «%s»?</string>
+    <string name="no_tasks_found_for_search">No encontramos resultados para «%s».</string>
+
+    <!-- Búsqueda -->
+    <string name="search_dialog_title">Buscar bloques</string>
+    <string name="hint_search_task">Escribí para buscar…</string>
+    <string name="search_button_text">Buscar</string>
+    <string name="cancel_button_text">Cancelar</string>
+    <string name="searching_for">Buscando: «%s»</string>
+    <string name="search_cleared">Búsqueda reiniciada.</string>
+    <string name="search_cancelled">Búsqueda cancelada.</string>
+
+    <!-- Perfil -->
     <string name="profile_title">Tu tablero personal</string>
     <string name="profile_avatar_description">Ícono de perfil de usuario</string>
     <string name="profile_welcome_template">Hola, %s 👋</string>
     <string name="profile_task_count_template">Tenés %d bloques registrados.</string>
     <string name="profile_first_task_date_template">Planificando desde: %s</string>
     <string name="profile_no_tasks_recorded">Todavía no registraste bloques.</string>
+    <string name="profile_habits_added_template">Sumaste %d hábitos del catálogo.</string>
+    <string name="profile_section_data">Tus datos</string>
+    <string name="profile_section_stats">Tu progreso</string>
+    <string name="hint_goal">Tu objetivo (ej. dormir mejor)</string>
+    <string name="btn_save_profile">Guardar cambios</string>
+    <string name="btn_logout">Cerrar sesión</string>
+    <string name="profile_updated">Perfil actualizado.</string>
+    <string name="profile_update_error">No pudimos guardar el perfil: %s</string>
+    <string name="profile_loading_error">No pudimos traer tu perfil: %s</string>
+    <string name="profile_name_required">El nombre no puede quedar vacío.</string>
 
-    <string name="action_profile">Perfil</string>
+    <!-- Catálogo de hábitos -->
+    <string name="habits_title">Explorar hábitos</string>
+    <string name="habits_subtitle">Ideas reales para sumar a tu día. Tocá una para ver el detalle.</string>
+    <string name="habits_load_error">No pudimos cargar los hábitos: %s</string>
+    <string name="habits_empty">Todavía no hay hábitos cargados.</string>
+    <string name="habits_loaded">Se cargaron %d hábitos.</string>
+    <string name="btn_retry">Reintentar</string>
+    <string name="habit_time_duration_template">%1$s · %2$d min</string>
+    <string name="habit_image_description">Imagen ilustrativa del hábito</string>
+    <string name="btn_add_habit">Agregar a mi día</string>
+    <string name="habit_target_date_template">Se agregará al %s</string>
+    <string name="habit_added">«%1$s» se agregó al %2$s.</string>
+    <string name="habit_add_error">No pudimos agregar el hábito.</string>
 
-    <string name="hint_task_title">Título del bloque</string>
-    <string name="hint_task_description">Detalle (opcional)</string>
-    <string name="hint_task_time">Hora (ej. 08:30)</string>
-
-    <string name="prev_day_description">Día anterior</string>
-    <string name="next_day_description">Día siguiente</string>
-
-    <string name="edit_task_description">Editar bloque</string>
-    <string name="delete_task_description">Eliminar bloque</string>
-
-    <string name="month_year_placeholder">Mes y Año</string>
-
-    <string name="add_task_label">Nuevo bloque</string>
+    <!-- Ayuda -->
+    <string name="help_activity_title">Guía de uso</string>
+    <string name="dark_mode_label">Modo oscuro</string>
 
     <string name="decorative_circle_description">Elemento decorativo</string>
 
@@ -51,43 +139,20 @@
         <item>Las flechas &lt; y &gt; cambian el día activo y actualizan la lista automáticamente.</item>
         <item>2. Crear bloques:</item>
         <item>El botón flotante + abre un diálogo para definir título, detalle y horario.</item>
-        <item>3. Editar o borrar:</item>
+        <item>3. Explorar hábitos:</item>
+        <item>El ícono de la estrella abre un catálogo de hábitos guardado en la nube. Elegí uno y sumalo al día que estás viendo.</item>
+        <item>4. Editar o borrar:</item>
         <item>Cada tarjeta tiene accesos directos para ajustar o eliminar el bloque.</item>
-        <item>4. Buscar:</item>
+        <item>5. Buscar:</item>
         <item>La lupa permite filtrar por título o descripción en segundos.</item>
+        <item>6. Tu perfil:</item>
+        <item>Desde el ícono de perfil podés actualizar tu nombre y tu objetivo personal; los cambios se guardan en Firestore.</item>
         <item>---</item>
         <item>Desarrollado por: Lucas Andreani</item>
-        <item>Materia: ACN4BV</item>
-        <item>Profe: Bruno Cano</item>
+        <item>Materia: Aplicaciones Móviles – ACN4BV</item>
+        <item>Profesor: Sergio Medina</item>
         <item>---</item>
         <item>Tecnologías:</item>
-        <item>Android Studio · Java · SQLite · RecyclerView · Fragments · Snackbar</item>
+        <item>Android Studio · Java · Firebase Auth · Cloud Firestore · Glide · SQLite · RecyclerView · Fragments</item>
     </string-array>
-
-    <string name="add_task_dialog_title">Nuevo bloque</string>
-    <string name="edit_task_dialog_title">Editar bloque</string>
-    <string name="save_button_text">Guardar</string>
-    <string name="update_button_text">Actualizar</string>
-    <string name="delete_button_text">Eliminar</string>
-    <string name="task_added_successfully">Bloque agregado.</string>
-    <string name="error_adding_task">No pudimos guardar el bloque.</string>
-    <string name="task_updated_successfully">Bloque actualizado.</string>
-    <string name="error_updating_task">No pudimos actualizar el bloque.</string>
-    <string name="task_deleted_successfully">Bloque eliminado.</string>
-    <string name="error_deleting_task">No pudimos eliminar el bloque.</string>
-    <string name="task_title_cannot_be_empty">Ingresá un título para el bloque.</string>
-    <string name="task_time_cannot_be_empty">Sumá una hora de referencia.</string>
-    <string name="task_time_invalid_format">Formato de hora no válido.</string>
-    <string name="delete_task_confirm_title">Eliminar bloque</string>
-    <string name="delete_task_confirm_message">¿Seguro que querés eliminar este bloque?</string>
-    <string name="no_tasks_for_today">No planificaste nada para hoy.</string>
-    <string name="no_tasks_found_for_search">No encontramos resultados para:</string>
-
-    <string name="search_dialog_title">Buscar bloques</string>
-    <string name="hint_search_task">Escribí para buscar…</string>
-    <string name="search_button_text">Buscar</string>
-    <string name="cancel_button_text">Cancelar</string>
-    <string name="searching_for">Buscando:</string>
-    <string name="search_cleared">Búsqueda reiniciada.</string>
-    <string name="search_cancelled">Búsqueda cancelada.</string>
 </resources>
