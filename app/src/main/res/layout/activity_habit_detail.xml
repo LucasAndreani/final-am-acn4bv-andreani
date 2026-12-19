@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true"
+    tools:context=".HabitDetailActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/spacing_l">
+
+        <ImageView
+            android:id="@+id/iv_habit_detail_image"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/habit_detail_image_height"
+            android:background="@color/image_placeholder"
+            android:contentDescription="@string/habit_image_description"
+            android:scaleType="centerCrop"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btn_habit_detail_back"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
+            android:layout_marginStart="@dimen/spacing_m"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:background="@drawable/shape_circle_purple"
+            android:contentDescription="@string/back_button_description"
+            android:src="@drawable/ic_chevron_left"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/md_on_surface_color" />
+
+        <TextView
+            android:id="@+id/tv_habit_detail_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_l"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:background="@drawable/bg_chip"
+            android:paddingStart="@dimen/spacing_sm"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingEnd="@dimen/spacing_sm"
+            android:paddingBottom="@dimen/spacing_xs"
+            android:textColor="@color/chip_text"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/iv_habit_detail_image"
+            tools:text="Mente" />
+
+        <TextView
+            android:id="@+id/tv_habit_detail_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:layout_marginEnd="@dimen/spacing_l"
+            android:fontFamily="sans-serif-black"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="@dimen/text_display_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_category"
+            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_category"
+            tools:text="Meditación guiada" />
+
+        <TextView
+            android:id="@+id/tv_habit_detail_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_body_large"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_title"
+            tools:text="07:00 · 10 min" />
+
+        <TextView
+            android:id="@+id/tv_habit_detail_description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:lineSpacingExtra="@dimen/spacing_xs"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/text_body_large"
+            app:layout_constraintEnd_toEndOf="@+id/tv_habit_detail_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_time" />
+
+        <TextView
+            android:id="@+id/tv_habit_detail_target_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:gravity="center"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_body"
+            app:layout_constraintEnd_toEndOf="@+id/tv_habit_detail_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_description" />
+
+        <Button
+            android:id="@+id/btn_add_habit"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:background="@drawable/bg_gradient_button"
+            android:text="@string/btn_add_habit"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/text_subtitle"
+            app:backgroundTint="@null"
+            app:layout_constraintEnd_toEndOf="@+id/tv_habit_detail_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_target_date" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
