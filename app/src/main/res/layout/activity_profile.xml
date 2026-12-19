@@ -1,116 +1,245 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground" tools:context=".ProfileActivity">
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true"
+    tools:context=".ProfileActivity">
 
-    <ImageView
-        android:id="@+id/circle_bottom_right"
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:src="@drawable/shape_circle_purple"
-        app:tint="?attr/colorPrimary" app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="-60dp"
-        android:layout_marginBottom="-60dp"
-        android:alpha="0.4"
-        android:contentDescription="@string/decorative_circle_description" />
-
-    <ImageView
-        android:id="@+id/circle_top_left"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/shape_circle_green"
-        app:tint="?attr/colorSecondary" app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="-40dp"
-        android:layout_marginTop="-40dp"
-        android:alpha="0.4"
-        android:contentDescription="@string/decorative_circle_description" />
-
-    <TextView
-        android:id="@+id/tv_profile_title"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="208dp"
-        android:text="@string/profile_title"
-        android:textColor="?attr/colorOnBackground" android:textSize="@dimen/text_display_small"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:paddingBottom="@dimen/spacing_l">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/card_profile"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="@dimen/card_corner_radius"
-        app:cardElevation="@dimen/card_elevation_high"
-        app:cardBackgroundColor="?attr/colorSurface" android:layout_marginStart="@dimen/spacing_l"
-        android:layout_marginEnd="@dimen/spacing_l"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_profile_title"
-        app:layout_constraintVertical_bias="0.4">
+        <ImageView
+            android:id="@+id/circle_top_left"
+            android:layout_width="@dimen/hero_icon_size"
+            android:layout_height="@dimen/hero_icon_size"
+            android:layout_marginStart="-40dp"
+            android:layout_marginTop="-40dp"
+            android:alpha="0.4"
+            android:contentDescription="@string/decorative_circle_description"
+            android:src="@drawable/shape_circle_green"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/colorSecondary" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/header_profile"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="@dimen/spacing_l">
+            android:layout_marginStart="@dimen/spacing_m"
+            android:layout_marginTop="@dimen/spacing_toolbar_top"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:id="@+id/iv_profile_avatar"
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:layout_marginBottom="@dimen/spacing_m"
-                android:contentDescription="@string/profile_avatar_description"
-                android:src="@drawable/ic_profile_avatar"
-                app:tint="?attr/colorOnSurfaceVariant" /> <TextView
-            android:id="@+id/tv_profile_user_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_m"
-            android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_headline"
-            android:textStyle="italic" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginBottom="@dimen/spacing_m"
-                android:background="?attr/colorOutline" /> <TextView
-            android:id="@+id/tv_profile_task_count"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_s"
-            android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_title" />
+            <ImageButton
+                android:id="@+id/btn_custom_back"
+                android:layout_width="@dimen/icon_button_size"
+                android:layout_height="@dimen/icon_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back_button_description"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="?attr/colorOnBackground" />
 
             <TextView
-                android:id="@+id/tv_profile_first_task_date"
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_profile_title"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="@dimen/text_body_large" />
-
+                android:layout_marginStart="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:text="@string/profile_title"
+                android:textColor="?attr/colorOnBackground"
+                android:textSize="@dimen/text_headline"
+                android:textStyle="bold" />
         </LinearLayout>
 
-    </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_profile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_l"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:layout_marginEnd="@dimen/spacing_l"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation_high"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_profile">
 
-    <ImageButton
-        android:id="@+id/btn_custom_back"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_marginStart="@dimen/spacing_l"
-        android:layout_marginBottom="@dimen/spacing_l"
-        android:background="@drawable/ic_arrow_left"
-        android:src="@drawable/ic_chevron_left"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:tint="?attr/colorOnSecondary"
-        android:contentDescription="@string/back_button_description" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_l">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:id="@+id/iv_profile_avatar"
+                    android:layout_width="@dimen/avatar_size"
+                    android:layout_height="@dimen/avatar_size"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:contentDescription="@string/profile_avatar_description"
+                    android:src="@drawable/ic_profile_avatar"
+                    app:tint="?attr/colorPrimary" />
+
+                <TextView
+                    android:id="@+id/tv_profile_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_headline"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_profile_email"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_body" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_height"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:background="?attr/colorOutline" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_s"
+                    android:text="@string/profile_section_data"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/text_body_large"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/editTextProfileName"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:autofillHints="name"
+                    android:background="@drawable/bg_rounded_edittext"
+                    android:hint="@string/hint_full_name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:paddingStart="@dimen/spacing_ml"
+                    android:paddingEnd="@dimen/spacing_ml"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_body_large" />
+
+                <EditText
+                    android:id="@+id/editTextProfileGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:autofillHints=""
+                    android:background="@drawable/bg_rounded_edittext"
+                    android:hint="@string/hint_goal"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="@dimen/spacing_ml"
+                    android:paddingEnd="@dimen/spacing_ml"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_body_large" />
+
+                <Button
+                    android:id="@+id/btn_save_profile"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/spacing_m"
+                    android:background="@drawable/bg_gradient_button"
+                    android:text="@string/btn_save_profile"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textSize="@dimen/text_body_large"
+                    app:backgroundTint="@null" />
+
+                <ProgressBar
+                    android:id="@+id/progress_profile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_stats"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation_low"
+            app:layout_constraintEnd_toEndOf="@+id/card_profile"
+            app:layout_constraintStart_toStartOf="@+id/card_profile"
+            app:layout_constraintTop_toBottomOf="@+id/card_profile">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_l">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_s"
+                    android:text="@string/profile_section_stats"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/text_body_large"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_profile_task_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_body_large" />
+
+                <TextView
+                    android:id="@+id/tv_profile_first_task_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_body" />
+
+                <TextView
+                    android:id="@+id/tv_profile_habits_added"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/btn_logout"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:text="@string/btn_logout"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorError"
+            android:textSize="@dimen/text_body_large"
+            app:icon="@drawable/ic_logout"
+            app:iconTint="?attr/colorError"
+            app:layout_constraintEnd_toEndOf="@+id/card_profile"
+            app:layout_constraintStart_toStartOf="@+id/card_profile"
+            app:layout_constraintTop_toBottomOf="@+id/card_stats"
+            app:strokeColor="?attr/colorError" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
