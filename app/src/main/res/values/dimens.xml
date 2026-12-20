@@ -41,7 +41,6 @@
     <dimen name="card_corner_radius">16dp</dimen>
     <dimen name="card_elevation_low">2dp</dimen>
     <dimen name="card_elevation_high">8dp</dimen>
-    <dimen name="chip_corner_radius">12dp</dimen>
 
     <!-- Decoración -->
     <dimen name="decor_circle_large">160dp</dimen>

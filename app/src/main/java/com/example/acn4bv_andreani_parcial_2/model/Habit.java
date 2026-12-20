@@ -14,7 +14,6 @@ public class Habit implements Parcelable {
     private String id;
     private String title;
     private String description;
-    private String category;
     private String suggestedTime;
     private String imageUrl;
     private int durationMinutes;
@@ -24,12 +23,11 @@ public class Habit implements Parcelable {
     public Habit() {
     }
 
-    public Habit(String id, String title, String description, String category,
+    public Habit(String id, String title, String description,
                  String suggestedTime, String imageUrl, int durationMinutes, int order) {
         this.id = id;
         this.title = title;
         this.description = description;
-        this.category = category;
         this.suggestedTime = suggestedTime;
         this.imageUrl = imageUrl;
         this.durationMinutes = durationMinutes;
@@ -40,7 +38,6 @@ public class Habit implements Parcelable {
         id = in.readString();
         title = in.readString();
         description = in.readString();
-        category = in.readString();
         suggestedTime = in.readString();
         imageUrl = in.readString();
         durationMinutes = in.readInt();
@@ -64,7 +61,6 @@ public class Habit implements Parcelable {
         dest.writeString(id);
         dest.writeString(title);
         dest.writeString(description);
-        dest.writeString(category);
         dest.writeString(suggestedTime);
         dest.writeString(imageUrl);
         dest.writeInt(durationMinutes);
@@ -84,9 +80,6 @@ public class Habit implements Parcelable {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-
-    public String getCategory() { return category; }
-    public void setCategory(String category) { this.category = category; }
 
     public String getSuggestedTime() { return suggestedTime; }
     public void setSuggestedTime(String suggestedTime) { this.suggestedTime = suggestedTime; }

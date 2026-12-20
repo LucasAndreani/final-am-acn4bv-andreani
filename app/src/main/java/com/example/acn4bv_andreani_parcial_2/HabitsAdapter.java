@@ -49,7 +49,6 @@ public class HabitsAdapter extends RecyclerView.Adapter<HabitsAdapter.HabitViewH
         Habit habit = habits.get(position);
 
         holder.tvTitle.setText(habit.getTitle());
-        holder.tvCategory.setText(habit.getCategory());
         holder.tvDescription.setText(habit.getDescription());
         holder.tvTime.setText(holder.itemView.getContext().getString(
                 R.string.habit_time_duration_template, habit.getSuggestedTime(), habit.getDurationMinutes()));
@@ -72,7 +71,6 @@ public class HabitsAdapter extends RecyclerView.Adapter<HabitsAdapter.HabitViewH
     static class HabitViewHolder extends RecyclerView.ViewHolder {
         final ImageView ivImage;
         final TextView tvTitle;
-        final TextView tvCategory;
         final TextView tvTime;
         final TextView tvDescription;
 
@@ -80,7 +78,6 @@ public class HabitsAdapter extends RecyclerView.Adapter<HabitsAdapter.HabitViewH
             super(itemView);
             ivImage = itemView.findViewById(R.id.iv_habit_image);
             tvTitle = itemView.findViewById(R.id.tv_habit_title);
-            tvCategory = itemView.findViewById(R.id.tv_habit_category);
             tvTime = itemView.findViewById(R.id.tv_habit_time);
             tvDescription = itemView.findViewById(R.id.tv_habit_description);
         }

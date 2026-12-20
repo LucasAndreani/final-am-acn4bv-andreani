@@ -52,14 +52,12 @@ public class HabitDetailActivity extends AppCompatActivity {
 
         ImageView ivImage = findViewById(R.id.iv_habit_detail_image);
         ImageButton btnBack = findViewById(R.id.btn_habit_detail_back);
-        TextView tvCategory = findViewById(R.id.tv_habit_detail_category);
         TextView tvTitle = findViewById(R.id.tv_habit_detail_title);
         TextView tvTime = findViewById(R.id.tv_habit_detail_time);
         TextView tvDescription = findViewById(R.id.tv_habit_detail_description);
         TextView tvTargetDate = findViewById(R.id.tv_habit_detail_target_date);
         btnAdd = findViewById(R.id.btn_add_habit);
 
-        tvCategory.setText(habit.getCategory());
         tvTitle.setText(habit.getTitle());
         tvTime.setText(getString(R.string.habit_time_duration_template,
                 habit.getSuggestedTime(), habit.getDurationMinutes()));

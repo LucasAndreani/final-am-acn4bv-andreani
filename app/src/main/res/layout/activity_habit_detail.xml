@@ -37,36 +37,20 @@
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/md_on_surface_color" />
 
-        <TextView
-            android:id="@+id/tv_habit_detail_category"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/spacing_l"
-            android:layout_marginTop="@dimen/spacing_l"
-            android:background="@drawable/bg_chip"
-            android:paddingStart="@dimen/spacing_sm"
-            android:paddingTop="@dimen/spacing_xs"
-            android:paddingEnd="@dimen/spacing_sm"
-            android:paddingBottom="@dimen/spacing_xs"
-            android:textColor="@color/chip_text"
-            android:textSize="@dimen/text_caption"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/iv_habit_detail_image"
-            tools:text="Mente" />
 
         <TextView
             android:id="@+id/tv_habit_detail_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_s"
+            android:layout_marginStart="@dimen/spacing_l"
+            android:layout_marginTop="@dimen/spacing_l"
             android:layout_marginEnd="@dimen/spacing_l"
             android:fontFamily="sans-serif-black"
             android:textColor="?attr/colorOnBackground"
             android:textSize="@dimen/text_display_small"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/tv_habit_detail_category"
-            app:layout_constraintTop_toBottomOf="@+id/tv_habit_detail_category"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/iv_habit_detail_image"
             tools:text="Meditación guiada" />
 
         <TextView

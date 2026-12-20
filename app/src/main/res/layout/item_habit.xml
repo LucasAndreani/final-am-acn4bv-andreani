@@ -25,23 +25,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_habit_category"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/spacing_sm"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:background="@drawable/bg_chip"
-            android:paddingStart="@dimen/spacing_sm"
-            android:paddingTop="@dimen/spacing_xs"
-            android:paddingEnd="@dimen/spacing_sm"
-            android:paddingBottom="@dimen/spacing_xs"
-            android:textColor="@color/chip_text"
-            android:textSize="@dimen/text_caption"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Movimiento" />
 
         <LinearLayout
             android:id="@+id/layout_habit_info"
