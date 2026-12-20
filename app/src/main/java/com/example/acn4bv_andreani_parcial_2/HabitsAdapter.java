@@ -56,7 +56,7 @@ public class HabitsAdapter extends RecyclerView.Adapter<HabitsAdapter.HabitViewH
 
         Glide.with(holder.ivImage)
                 .load(habit.getImageUrl())
-                .placeholder(R.color.image_placeholder)
+                .placeholder(R.drawable.bg_image_placeholder)
                 .error(R.drawable.ic_task_default)
                 .centerCrop()
                 .into(holder.ivImage);

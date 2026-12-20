@@ -68,7 +68,7 @@ public class HabitDetailActivity extends AppCompatActivity {
 
         Glide.with(this)
                 .load(habit.getImageUrl())
-                .placeholder(R.color.image_placeholder)
+                .placeholder(R.drawable.bg_image_placeholder)
                 .error(R.drawable.ic_task_default)
                 .centerCrop()
                 .into(ivImage);
