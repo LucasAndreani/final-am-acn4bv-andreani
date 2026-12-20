@@ -7,96 +7,97 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground" tools:context=".AgendaActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:id="@+id/toolbar_layout"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:layout_marginTop="@dimen/spacing_toolbar_top"
         android:background="?attr/colorPrimary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/spacing_xs"
+        android:paddingEnd="@dimen/spacing_xs"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/btn_help"
-            android:layout_width="80dp"
-            android:layout_height="59dp"
-            android:layout_marginEnd="336dp"
+        <ImageButton
+            android:id="@+id/btn_profile"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/help_button_description"
+            android:contentDescription="@string/action_profile"
             android:padding="@dimen/spacing_s"
-            android:src="@drawable/ic_help"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.333"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_profile_avatar"
             app:tint="?attr/colorOnPrimary" />
 
         <TextView
             android:id="@+id/toolbar_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:layout_weight="1"
+            android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
             android:text="@string/agenda_title_main"
             android:textColor="?attr/colorOnPrimary"
-            android:textSize="@dimen/text_title"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:textSize="@dimen/text_title" />
 
-        <ImageButton
-            android:id="@+id/btn_profile"
-            android:layout_width="66dp"
-            android:layout_height="54dp"
-            android:layout_marginStart="80dp"
-            android:layout_marginTop="@dimen/spacing_xs"
+        <ImageView
+            android:id="@+id/btn_explore"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/action_profile"
-            android:src="@drawable/ic_profile_avatar"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/explore_button_description"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_explore"
             app:tint="?attr/colorOnPrimary" />
 
         <ImageView
             android:id="@+id/btn_search"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="@dimen/spacing_xs"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/search_button_description"
             android:padding="@dimen/spacing_sm"
             android:src="@drawable/buscar"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:tint="?attr/colorOnPrimary" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView
+            android:id="@+id/btn_help"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/help_button_description"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_help"
+            app:tint="?attr/colorOnPrimary" />
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/fragment_container"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar_layout"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@id/toolbar_layout" />
 
     <ImageButton
-        android:id="@+id/btn_custom_back"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        android:id="@+id/btn_logout"
+        android:layout_width="@dimen/fab_back_size"
+        android:layout_height="@dimen/fab_back_size"
         android:layout_marginStart="@dimen/spacing_l"
         android:layout_marginBottom="@dimen/spacing_l"
-        android:background="@drawable/ic_arrow_left"
-        android:src="@drawable/ic_chevron_left"
+        android:background="@drawable/shape_circle_green"
+        android:contentDescription="@string/logout_button_description"
+        android:padding="@dimen/spacing_m"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_logout"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:tint="?attr/colorOnSecondary"
-        android:contentDescription="@string/back_button_description"/>
+        app:tint="@color/md_secondary_variant_color" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
